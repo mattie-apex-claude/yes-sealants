@@ -1,6 +1,11 @@
 import type { APIRoute } from 'astro';
+import { servicePages } from '../data/servicePages';
 
-const paths = ['/', '/services', '/our-work', '/areas-we-cover', '/contact', '/privacy-policy', '/cookie-policy'];
+const paths = [
+	'/', '/services/',
+	...Object.values(servicePages).map((p) => `/services/${p.path}/`),
+	'/our-work/', '/areas-we-cover/', '/contact/', '/privacy-policy/', '/cookie-policy/',
+];
 
 export const GET: APIRoute = ({ site }) => {
 	const origin = site?.origin ?? 'https://yessealants.co.uk';

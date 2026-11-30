@@ -17,8 +17,8 @@ const steps = [
 ---
 
 <Layout
-	title="Sealant Specialist in Bradford, West Yorkshire | Yes Sealants"
-	description="Bradford sealant specialist covering West Yorkshire and surrounding areas. Mastic and silicone sealing for homeowners, contractors and commercial projects."
+	title="Mastic & Silicone Sealant Specialist, Bradford | Yes Sealants"
+	description="Bradford mastic and silicone sealant specialist covering Leeds, Huddersfield, Halifax, Wakefield and West Yorkshire. Bathrooms, windows, kitchens and commercial."
 >
 	<section class="hero" id="top" aria-labelledby="hero-title">
 		<div class="hero__copy reveal">
@@ -27,14 +27,14 @@ const steps = [
 			<p class="hero__location"><Icon name="pin" size={18} /><span>{site.areaLine}</span></p>
 			<p class="hero__intro">Mastic and silicone sealing for homeowners, contractors and commercial projects.<span class="hero__hint"> Choose a service to get started.</span></p>
 			<div class="hero__actions">
-				<a class="button button--gray" href="/contact">Get a Quote <span aria-hidden="true">↗</span></a>
-				<a class="quiet-link" href="/our-work">See completed work <span aria-hidden="true">→</span></a>
+				<a class="button button--gray" href="/contact/">Get a Quote <span aria-hidden="true">↗</span></a>
+				<a class="quiet-link" href="/our-work/">See completed work <span aria-hidden="true">→</span></a>
 			</div>
 		</div>
 		<ul class="hero-tiles" aria-label="Choose a sealant service">
 			{services.map((tile, index) => (
 				<li class:list={['reveal-scale', { 'hero-tile--featured': tile.featured }]} style={`--delay: ${index * 90}ms`}>
-					<a class="hero-tile" href={`/services#${tile.slug}`}>
+					<a class="hero-tile" href={`/services/#${tile.slug}`}>
 						<Photo
 							src={tile.image}
 							alt={tile.alt}
@@ -58,8 +58,8 @@ const steps = [
 			<p>At Yes Sealants, we specialise in high-quality sealant and mastic applications, delivering clean, precise and long-lasting finishes for residential, commercial and construction projects.</p>
 			<p>We understand that the finishing details matter. That’s why we take pride in our workmanship, paying close attention to every joint, edge and finish to ensure a professional result on every project.</p>
 			<p>Whether you’re a homeowner looking for the perfect finishing touch or a contractor looking for a reliable sealing specialist, Yes Sealants is committed to delivering a professional service from start to finish.</p>
-			<p>{site.areaLine} See the <a class="text-link" href="/areas-we-cover">areas we cover</a>.</p>
-			<a class="underlined-link" href="/services">View our services <span aria-hidden="true">↗</span></a>
+			<p>{site.areaLine} See the <a class="text-link" href="/areas-we-cover/">areas we cover</a>.</p>
+			<a class="underlined-link" href="/services/">View our services <span aria-hidden="true">↗</span></a>
 		</div>
 	</section>
 
@@ -90,7 +90,7 @@ const steps = [
 			</div>
 			<ProjectGallery projects={projects.slice(0, 4)} />
 			<div class="section-cta reveal">
-				<a class="button button--primary" href="/our-work">View the full gallery <span aria-hidden="true">↗</span></a>
+				<a class="button button--primary" href="/our-work/">View the full gallery <span aria-hidden="true">↗</span></a>
 				<p>{projects.length} project photos, filterable by service.</p>
 			</div>
 		</div>
@@ -133,7 +133,7 @@ const steps = [
 
 	<section class="areas-section" id="areas" aria-labelledby="areas-title">
 		<div class="container areas-layout">
-			<div class="areas-copy reveal"><p class="eyebrow eyebrow--light">Areas we cover</p><h2 id="areas-title">Bradford, West Yorkshire<br /><em>and surrounding areas.</em></h2><p>Based in Bradford, we work with homeowners, contractors and commercial clients in Leeds, Wakefield, Huddersfield, Halifax, Keighley, Shipley, Bingley, Ilkley and nearby towns across West Yorkshire. {site.outOfAreaLine}</p><a class="button button--primary" href="/areas-we-cover">See areas we cover <span aria-hidden="true">↗</span></a></div>
+			<div class="areas-copy reveal"><p class="eyebrow eyebrow--light">Areas we cover</p><h2 id="areas-title">Bradford, West Yorkshire<br /><em>and surrounding areas.</em></h2><p>Based in Bradford, we work with homeowners, contractors and commercial clients in Leeds, Wakefield, Huddersfield, Halifax, Keighley, Shipley, Bingley, Ilkley and nearby towns across West Yorkshire. {site.outOfAreaLine}</p><a class="button button--primary" href="/areas-we-cover/">See areas we cover <span aria-hidden="true">↗</span></a></div>
 			<div class="areas-photo reveal-mask"><Photo src={photo('external', 'brick-facade.jpg')} alt="Brick building exterior with sealed window and door openings" widths={[640, 1200]} sizes="(max-width: 760px) 100vw, 600px" /></div>
 		</div>
 	</section>
@@ -143,8 +143,8 @@ const steps = [
 		headingFirst="Get a"
 		headingSecond="quote."
 		subtitle="Tell us which service you need and where the work is. We’re based in Bradford and cover West Yorkshire and surrounding areas. Not near us? Get in touch and we’ll see if we can help."
-		primaryCta={{ text: 'Get a Quote', href: '/contact' }}
-		secondaryCta={{ text: 'View project photos', href: '/our-work' }}
+		primaryCta={{ text: 'Get a Quote', href: '/contact/' }}
+		secondaryCta={{ text: 'View project photos', href: '/our-work/' }}
 		image={photo('bathrooms', 'bathroom-sealant-detail.jpg')}
 	/>
 </Layout>

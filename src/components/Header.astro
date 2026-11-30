@@ -14,12 +14,12 @@ const logo = photo('logo', 'yes-sealants-wide.jpg');
 			{navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
 		</nav>
 		<a class="header-phone" href={site.phoneHref} aria-label={`Call Yes Sealants on ${site.phoneDisplay}`}><Icon name="phone" size={16} /><span>{site.phoneDisplay}</span></a>
-		<a class="header-cta" href="/contact">Get a Quote <span aria-hidden="true">↗</span></a>
+		<a class="header-cta" href="/contact/">Get a Quote <span aria-hidden="true">↗</span></a>
 		<button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
 	</div>
 	<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" inert>
 		{navLinks.map((link) => <a href={link.href}>{link.label} <span aria-hidden="true">↗</span></a>)}
-		<a href="/contact">Get a Quote <span aria-hidden="true">↗</span></a>
+		<a href="/contact/">Get a Quote <span aria-hidden="true">↗</span></a>
 		<div class="mobile-nav__contact">
 			<a href={site.phoneHref}><Icon name="phone" size={18} />Call</a>
 			<a href={site.whatsappHref} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} />WhatsApp</a>

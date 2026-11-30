@@ -88,7 +88,7 @@ import { site } from '../data/site';
 
     <!-- Honeypot: real visitors never see or fill this -->
     <div class="qf__trap" aria-hidden="true">
-      <label>Leave this field empty<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+      <label>Leave this field empty<input type="text" name="ys_extra_info" tabindex="-1" autocomplete="off" /></label>
     </div>
 
     <!-- Submit -->
@@ -106,7 +106,7 @@ import { site } from '../data/site';
     </div>
 
     <p class="qf__privacy" id="qf-privacy">
-      By sending this enquiry you agree to us using your details to respond to you, as explained in our{' '}<a class="text-link" href="/privacy-policy">Privacy Policy</a>.
+      By sending this enquiry you agree to us using your details to respond to you, as explained in our{' '}<a class="text-link" href="/privacy-policy/">Privacy Policy</a>.
     </p>
 
   </form>
@@ -224,7 +224,7 @@ import { site } from '../data/site';
 
   // ── Live validation ────────────────────────────────────────────────────────
   form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
-    'input:not([name=company_website]), textarea'
+    'input:not([name=ys_extra_info]), textarea'
   ).forEach(input => {
     input.addEventListener('blur', () => {
       if (input.id === 'qf-postcode' && POSTCODE_RE.test(input.value.trim())) input.value = formatPostcode(input.value);
@@ -272,7 +272,7 @@ import { site } from '../data/site';
     if (submitting) return;
     if (formErrEl) formErrEl.hidden = true;
 
-    const trap = form.elements.namedItem('company_website') as HTMLInputElement | null;
+    const trap = form.elements.namedItem('ys_extra_info') as HTMLInputElement | null;
     if (trap?.value) { showSuccess(); return; }
 
     if (!validateAll()) return;

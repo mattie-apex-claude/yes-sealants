@@ -1,5 +1,6 @@
 import { locations, site } from './site';
 import { services } from './siteContent';
+import { servicePages } from './servicePages';
 
 export const businessSchema = (description: string) => ({
 	'@context': 'https://schema.org',
@@ -38,7 +39,7 @@ export const businessSchema = (description: string) => ({
 			'@type': 'Service',
 			name: service.title,
 			description: service.text,
-			url: `${site.url}/services#${service.slug}`,
+			url: `${site.url}/services/${servicePages[service.slug].path}/`,
 			areaServed: { '@type': 'AdministrativeArea', name: site.region },
 		},
 	})),

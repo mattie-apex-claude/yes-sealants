@@ -1,4 +1,5 @@
 ---
+import { servicePages } from '../data/servicePages';
 import Layout from '../layouts/Layout.astro';
 import CTASection from '../components/CTASection.astro';
 import Photo from '../components/Photo.astro';
@@ -45,7 +46,7 @@ const groups = [
 				<p class="eyebrow eyebrow--light">Based in Bradford</p>
 				<h2 id="areas-based-title">Local to Bradford,<br /><em>covering Yorkshire.</em></h2>
 				<p>Yes Sealants works with homeowners, landlords, contractors and commercial clients across Bradford, West Yorkshire and surrounding areas. Whether it’s a bathroom reseal, window and door sealant or a larger project, tell us where the work is and we’ll confirm availability.</p>
-				<a class="button button--primary" href="/contact">Get a Quote <span aria-hidden="true">↗</span></a>
+				<a class="button button--primary" href="/contact/">Get a Quote <span aria-hidden="true">↗</span></a>
 			</div>
 			<div class="areas-photo reveal-mask"><Photo src={photo('external', 'brick-facade.jpg')} alt="Brick building exterior with sealed window and door openings" widths={[640, 1200]} sizes="(max-width: 760px) 100vw, 600px" /></div>
 		</div>
@@ -78,7 +79,7 @@ const groups = [
 				<p class="section-intro">The same services are available across all of these areas.</p>
 			</div>
 			<ul class="areas-service-links reveal">
-				{services.map((service) => <li><a href={`/services#${service.slug}`}>{service.title}<span aria-hidden="true">→</span></a></li>)}
+				{services.map((service) => <li><a href={`/services/${servicePages[service.slug].path}/`}>{service.title}<span aria-hidden="true">→</span></a></li>)}
 			</ul>
 		</div>
 	</section>
@@ -89,8 +90,8 @@ const groups = [
 		headingFirst="Get in"
 		headingSecond="touch."
 		subtitle="Not near us? Get in touch and we’ll see if we can help. Tell us where the work is and which service you need."
-		primaryCta={{ text: 'Get a Quote', href: '/contact' }}
-		secondaryCta={{ text: 'View Services', href: '/services' }}
+		primaryCta={{ text: 'Get a Quote', href: '/contact/' }}
+		secondaryCta={{ text: 'View Services', href: '/services/' }}
 	/>
 </Layout>
 
