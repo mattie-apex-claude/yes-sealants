@@ -222,8 +222,7 @@ export async function onRequest(context: PagesContext): Promise<Response> {
       submission_id: submissionId,
       ...fields,
       page_source: sourcePage(form, referer, requestUrl),
-      ...(config.fields.honeypot ? { website: text(form, config.fields.honeypot) }
-        : form.has(defaultHoneypot) && !Object.values(config.fields).includes(defaultHoneypot) ? { website: text(form, defaultHoneypot) } : {}),
+      // No spam trap: every enquiry is passed to the CRM.
     }
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), 15_000)

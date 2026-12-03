@@ -86,10 +86,6 @@ import { site } from '../data/site';
     <input type="hidden" name="submission_id" value="" />
     <input type="hidden" name="page_source" value="" />
 
-    <!-- Honeypot: real visitors never see or fill this -->
-    <div class="qf__trap" aria-hidden="true">
-      <label>Leave this field empty<input type="text" name="ys_extra_info" tabindex="-1" autocomplete="off" /></label>
-    </div>
 
     <!-- Submit -->
     <div class="qf__submit-row">
@@ -272,8 +268,6 @@ import { site } from '../data/site';
     if (submitting) return;
     if (formErrEl) formErrEl.hidden = true;
 
-    const trap = form.elements.namedItem('ys_extra_info') as HTMLInputElement | null;
-    if (trap?.value) { showSuccess(); return; }
 
     if (!validateAll()) return;
 
