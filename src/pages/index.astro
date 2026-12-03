@@ -7,6 +7,7 @@ import Photo from '../components/Photo.astro';
 import { site } from '../data/site';
 import Icon from '../components/Icon.astro';
 import { photo, projects, services } from '../data/siteContent';
+import { servicePages } from '../data/servicePages';
 
 const steps = [
 	{ number: '01', title: 'Get in touch', text: 'Tell us what needs sealing and where the work is.' },
@@ -34,7 +35,7 @@ const steps = [
 		<ul class="hero-tiles" aria-label="Choose a sealant service">
 			{services.map((tile, index) => (
 				<li class:list={['reveal-scale', { 'hero-tile--featured': tile.featured }]} style={`--delay: ${index * 90}ms`}>
-					<a class="hero-tile" href={`/services/#${tile.slug}`}>
+					<a class="hero-tile" href={`/services/${servicePages[tile.slug].path}/`}>
 						<Photo
 							src={tile.image}
 							alt={tile.alt}
