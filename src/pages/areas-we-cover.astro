@@ -1,5 +1,7 @@
 ---
 import { servicePages } from '../data/servicePages';
+import { towns } from '../data/towns';
+const townPage = (name: string) => towns.find((t) => t.name === name);
 import Layout from '../layouts/Layout.astro';
 import CTASection from '../components/CTASection.astro';
 import Photo from '../components/Photo.astro';
@@ -64,7 +66,7 @@ const groups = [
 						<h3>{group.title}</h3>
 						<p>{group.text}</p>
 						<ul class="area-list" aria-label={`Towns in ${group.title}`}>
-							{group.towns.map((town) => <li><Icon name="pin" size={14} />{town}</li>)}
+							{group.towns.map((town) => { const t = townPage(town); return <li><Icon name="pin" size={14} />{t ? <a href={`/areas-we-cover/${t.slug}/`}>{town}</a> : town}</li>; })}
 						</ul>
 					</article>
 				))}
@@ -103,6 +105,7 @@ const groups = [
 	.area-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
 	.area-list li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--silver-soft); border-radius: 999px; color: var(--brand); font-size: 13px; font-weight: 700; }
 	.area-list :global(.icon) { color: var(--gunmetal); }
+	.area-list a { text-decoration: underline; text-underline-offset: 3px; }
 	.areas-service-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
 	.areas-service-links a { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 1px solid var(--silver); border-radius: 4px; background: var(--off-white); color: var(--brand); font-size: 14px; font-weight: 800; transition: background var(--motion), color var(--motion), border-color var(--motion); }
 	.areas-service-links a:hover { background: var(--brand); border-color: var(--silver); color: var(--off-white); }

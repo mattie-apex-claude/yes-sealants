@@ -1,0 +1,111 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/Button.astro';
+import CTASection from '../../components/CTASection.astro';
+import Photo from '../../components/Photo.astro';
+import { photo, services } from '../../data/siteContent';
+import { servicePages } from '../../data/servicePages';
+import { towns } from '../../data/towns';
+import { breadcrumbSchema } from '../../data/schema';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+	return towns.map((town) => ({ params: { town: town.slug }, props: { town } }));
+}
+
+const { town } = Astro.props;
+const path = `/areas-we-cover/${town.slug}/`;
+const otherTowns = towns.filter((t) => t.slug !== town.slug);
+
+const serviceSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Service',
+	name: `Mastic and silicone sealant in ${town.name}`,
+	serviceType: 'Mastic and silicone sealant application',
+	description: town.metaDescription,
+	url: `${site.url}${path}`,
+	provider: { '@id': `${site.url}/#business` },
+	areaServed: { '@type': 'City', name: town.name },
+};
+---
+
+<Layout
+	title={town.seoTitle}
+	description={town.metaDescription}
+	schema={[
+		breadcrumbSchema([
+			{ name: 'Home', path: '/' },
+			{ name: 'Areas we cover', path: '/areas-we-cover/' },
+			{ name: town.name, path },
+		]),
+		serviceSchema,
+	]}
+>
+	<section class="page-intro" aria-labelledby="town-title">
+		<div class="container page-intro__inner reveal">
+			<p class="eyebrow eyebrow--light">Areas we cover · {town.name}</p>
+			<h1 id="town-title">{town.heading}</h1>
+			<p>{town.intro}</p>
+			<Button href="/contact/" variant="gray">Get a Quote <span aria-hidden="true">↗</span></Button>
+		</div>
+	</section>
+
+	<section class="section town-detail" aria-labelledby="town-detail-title">
+		<div class="container town-detail__inner">
+			<div class="town-detail__copy reveal">
+				<p class="eyebrow">Sealant work in {town.name}</p>
+				<h2 id="town-detail-title">Homes, landlords and builders in {town.name}</h2>
+				{town.body.map((p) => <p>{p}</p>)}
+				<p>We also cover {town.nearby.join(', ')} and the rest of West Yorkshire. {site.outOfAreaLine}</p>
+				<a class="button button--primary" href="/contact/">Get a quote in {town.name} <span aria-hidden="true">↗</span></a>
+			</div>
+			<div class="town-detail__photo reveal-mask">
+				<Photo src={photo('external', 'brick-facade.jpg')} alt={`Sealed window and door openings on a brick building, typical of work in ${town.name}`} sizes="(max-width: 760px) 100vw, 560px" />
+			</div>
+		</div>
+	</section>
+
+	<section class="section town-services" aria-labelledby="town-services-title">
+		<div class="container">
+			<p class="eyebrow">Services</p>
+			<h2 id="town-services-title">Sealant services in {town.name}</h2>
+			<ul class="town-links">
+				{services.map((s) => <li><a href={`/services/${servicePages[s.slug].path}/`}>{s.title} in {town.name}<span aria-hidden="true">→</span></a></li>)}
+			</ul>
+			<h3>Other areas</h3>
+			<ul class="town-links">
+				{otherTowns.map((t) => <li><a href={`/areas-we-cover/${t.slug}/`}>{t.name}<span aria-hidden="true">→</span></a></li>)}
+				<li><a href="/areas-we-cover/">All areas we cover<span aria-hidden="true">→</span></a></li>
+			</ul>
+		</div>
+	</section>
+
+	<CTASection
+		id="town-quote"
+		eyebrow={`Yes Sealants in ${town.name}`}
+		headingFirst="Request a"
+		headingSecond="quote."
+		subtitle={`Tell us what needs sealing and where in ${town.name} the work is. We’ll confirm availability and next steps.`}
+		primaryCta={{ text: 'Get a Quote', href: '/contact/' }}
+		secondaryCta={{ text: 'See Our Work', href: '/our-work/' }}
+	/>
+</Layout>
+
+<style>
+	.town-detail { background: var(--off-white); }
+	.town-detail__inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 76px); align-items: center; }
+	.town-detail__copy h2 { margin-bottom: 18px; }
+	.town-detail__copy p:not(.eyebrow) { max-width: 60ch; margin-bottom: 16px; color: var(--charcoal); font-size: 16px; }
+	.town-detail__copy .button { margin-top: 12px; }
+	.town-detail__photo :global(img) { width: 100%; height: 420px; object-fit: cover; border: 1px solid var(--silver-soft); border-radius: 7px; }
+	.town-services { background: var(--light-gray); }
+	.town-services h2 { margin-bottom: 22px; }
+	.town-services h3 { margin: 32px 0 12px; font-size: 18px; }
+	.town-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+	.town-links a { display: inline-flex; gap: 10px; padding: 12px 16px; border: 1px solid var(--silver-soft); border-radius: 6px; background: #fff; font-size: 14px; font-weight: 700; }
+	.town-links a:hover { border-color: var(--gunmetal); }
+	@media (max-width: 760px) {
+		.town-detail__inner { grid-template-columns: 1fr; }
+		.town-detail__photo :global(img) { height: 58vw; }
+	}
+</style>

@@ -1,10 +1,12 @@
 import type { APIRoute } from 'astro';
 import { servicePages } from '../data/servicePages';
+import { towns } from '../data/towns';
 
 const paths = [
 	'/', '/services/',
 	...Object.values(servicePages).map((p) => `/services/${p.path}/`),
-	'/our-work/', '/areas-we-cover/', '/contact/', '/privacy-policy/', '/cookie-policy/',
+	'/our-work/', '/areas-we-cover/',
+	...towns.map((t) => `/areas-we-cover/${t.slug}/`), '/contact/', '/privacy-policy/', '/cookie-policy/',
 ];
 
 export const GET: APIRoute = ({ site }) => {
