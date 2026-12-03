@@ -1,4 +1,6 @@
 ---
+import CookieConsent from '../components/CookieConsent.astro';
+import MobileCta from '../components/MobileCta.astro';
 import { Font } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -69,6 +71,8 @@ const jsonLd = [businessSchema(description), ...schema];
 			<slot />
 		</main>
 		<Footer />
+		<MobileCta />
+		<CookieConsent />
 		<script>
 			document.documentElement.classList.add('js');
 			let revealObserver: IntersectionObserver | undefined;

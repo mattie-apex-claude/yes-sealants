@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+import { site } from '../data/site';
+---
+
+<Layout
+	title="Thank You | Yes Sealants"
+	description="Thanks for your enquiry. Yes Sealants will be in touch soon."
+	noindex
+>
+	<section class="page-intro" aria-labelledby="thanks-title">
+		<div class="container page-intro__inner reveal">
+			<p class="eyebrow eyebrow--light">Enquiry sent</p>
+			<h1 id="thanks-title">Thank you.</h1>
+			<p>We’ve got your enquiry and will be in touch soon. If it’s urgent, call us on <a class="text-link" href={site.phoneHref}>{site.phoneDisplay}</a> or <a class="text-link" href={site.whatsappHref}>message us on WhatsApp</a>.</p>
+			<Button href="/our-work/" variant="gray">See Our Work <span aria-hidden="true">↗</span></Button>
+		</div>
+	</section>
+</Layout>

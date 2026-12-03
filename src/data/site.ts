@@ -12,6 +12,8 @@ export const site = {
 	facebook: 'https://www.facebook.com/people/Yes-Sealants/61568970945036/',
 	instagram: 'https://www.instagram.com/yes_sealants/',
 	areaLine: 'Based in Bradford, covering West Yorkshire and surrounding areas.',
+	// Google Analytics 4 measurement ID (G-XXXXXXX). Leave empty to keep analytics and the cookie banner off.
+	gaId: '',
 	outOfAreaLine: 'Not near us? Get in touch and we’ll see if we can help.',
 };
 

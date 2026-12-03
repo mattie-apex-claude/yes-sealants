@@ -1,0 +1,55 @@
+---
+import { site } from '../data/site';
+const gaId = site.gaId;
+---
+
+{gaId && (
+	<div class="cookie" id="cookie-banner" role="dialog" aria-label="Cookie choice" hidden>
+		<p>We use analytics cookies to see how the site is used. See our <a href="/cookie-policy/">cookie policy</a>.</p>
+		<div class="cookie__actions">
+			<button type="button" class="cookie__btn" data-consent="no">Reject</button>
+			<button type="button" class="cookie__btn cookie__btn--yes" data-consent="yes">Accept</button>
+		</div>
+	</div>
+)}
+
+{gaId && (
+	<script is:inline define:vars={{ gaId }}>
+		(function () {
+			var KEY = 'ys-cookie-consent';
+			var choice = null;
+			try { choice = localStorage.getItem(KEY); } catch (e) {}
+			function load() {
+				var s = document.createElement('script');
+				s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+				document.head.appendChild(s);
+				window.dataLayer = window.dataLayer || [];
+				window.gtag = function () { dataLayer.push(arguments); };
+				gtag('js', new Date()); gtag('config', gaId);
+			}
+			if (choice === 'yes') { load(); return; }
+			if (choice === 'no') return;
+			var banner = document.getElementById('cookie-banner');
+			if (!banner) return;
+			banner.hidden = false;
+			banner.addEventListener('click', function (e) {
+				var v = e.target && e.target.getAttribute('data-consent');
+				if (!v) return;
+				try { localStorage.setItem(KEY, v); } catch (err) {}
+				banner.hidden = true;
+				if (v === 'yes') load();
+			});
+		})();
+	</script>
+)}
+
+<style>
+	.cookie { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 400; max-width: 520px; margin-left: auto; padding: 16px; border: 1px solid var(--silver-soft); border-radius: 4px; background: var(--off-white); box-shadow: 0 10px 30px rgba(23, 23, 23, .2); font-size: 14px; }
+	.cookie[hidden] { display: none; }
+	.cookie p { margin: 0 0 12px; }
+	.cookie a { text-decoration: underline; }
+	.cookie__actions { display: flex; gap: 8px; justify-content: flex-end; }
+	.cookie__btn { min-height: 44px; padding: 0 18px; border: 1px solid var(--brand); border-radius: 4px; background: transparent; color: var(--brand); font-weight: 800; cursor: pointer; }
+	.cookie__btn--yes { background: var(--brand); color: var(--off-white); }
+	@media (max-width: 760px) { .cookie { bottom: calc(82px + env(safe-area-inset-bottom)); } }
+</style>

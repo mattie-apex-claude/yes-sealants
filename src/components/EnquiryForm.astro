@@ -296,6 +296,7 @@ import { site } from '../data/site';
       if (res.ok && result?.status === 'accepted') {
         try { sessionStorage.removeItem(PENDING_KEY); } catch { /* ignore */ }
         showSuccess();
+        window.location.assign('/thank-you/');
       } else if (res.status === 400 && result?.fields && Object.keys(result.fields).length) {
         const ids: Record<string, string> = { name: 'qf-name', phone: 'qf-mobile', postcode: 'qf-postcode', address: 'qf-house', message: 'qf-desc' };
         Object.keys(result.fields).forEach(field => { if (ids[field]) fieldErr(ids[field], 'Please check this.'); });
