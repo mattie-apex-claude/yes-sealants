@@ -26,6 +26,14 @@ const gaId = site.gaId;
 				window.dataLayer = window.dataLayer || [];
 				window.gtag = function () { dataLayer.push(arguments); };
 				gtag('js', new Date()); gtag('config', gaId);
+				// Taps on call, WhatsApp and email links, so they show as actions in the client's app.
+				document.addEventListener('click', function (event) {
+					var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+					if (!link) return;
+					var href = link.getAttribute('href') || '';
+					var name = /^tel:/i.test(href) ? 'phone_click' : /wa\.me|whatsapp/i.test(href) ? 'whatsapp_click' : /^mailto:/i.test(href) ? 'email_click' : '';
+					if (name) gtag('event', name, { link_url: href, page_path: location.pathname });
+				}, true);
 			}
 			if (choice === 'yes') { load(); return; }
 			if (choice === 'no') return;
