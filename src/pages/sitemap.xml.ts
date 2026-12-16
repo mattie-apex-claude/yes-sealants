@@ -5,7 +5,7 @@ import { towns } from '../data/towns';
 const paths = [
 	'/', '/services/',
 	...Object.values(servicePages).map((p) => `/services/${p.path}/`),
-	'/our-work/', '/areas-we-cover/',
+	'/our-work/', '/reviews/', '/areas-we-cover/',
 	...towns.map((t) => `/areas-we-cover/${t.slug}/`), '/contact/', '/privacy-policy/', '/cookie-policy/',
 ];
 

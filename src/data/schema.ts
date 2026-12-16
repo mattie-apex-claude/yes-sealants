@@ -24,7 +24,9 @@ export const businessSchema = (description: string) => ({
 		{ '@type': 'AdministrativeArea', name: site.region },
 		...locations.map((name) => ({ '@type': 'City', name })),
 	],
-	sameAs: [site.facebook, site.instagram],
+	hasMap: site.googleMaps,
+	geo: { '@type': 'GeoCoordinates', latitude: 53.7950, longitude: -1.7594 },
+	sameAs: [site.googleMaps, site.facebook, site.instagram, site.tiktok],
 	contactPoint: [{
 		'@type': 'ContactPoint',
 		contactType: 'customer service',

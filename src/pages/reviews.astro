@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTASection from '../components/CTASection.astro';
+import ReviewCards from '../components/ReviewCards.astro';
+import { site } from '../data/site';
+import { googleRating } from '../data/reviews';
+import { breadcrumbSchema } from '../data/schema';
+---
+
+<Layout
+	title="Yes Sealants Reviews | Mastic Man in Bradford Rated 5.0 on Google"
+	description={`Read what Bradford customers say about Yes Sealants. Rated ${googleRating.value.toFixed(1)} out of 5 from ${googleRating.count} Google reviews for bathroom, kitchen and mastic sealant work.`}
+	schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Reviews', path: '/reviews' }])]}
+>
+	<section class="page-intro reviews-intro" aria-labelledby="reviews-title">
+		<div class="container page-intro__inner reveal">
+			<p class="eyebrow eyebrow--light">Customer reviews</p>
+			<h1 id="reviews-title">What our customers <br /><span>say.</span></h1>
+			<p>Rated <strong>{googleRating.value.toFixed(1)} out of 5</strong> from {googleRating.count} Google reviews by customers in Bradford and West Yorkshire.</p>
+		</div>
+	</section>
+
+	<section class="reviews-section" aria-label="Google reviews for Yes Sealants">
+		<div class="container">
+			<ReviewCards />
+			<div class="reviews-copy">
+				<h2>A local mastic man you can rely on</h2>
+				<p>Every review here comes from a real customer on our Google Business Profile. Most are homeowners in and around Bradford who had a bath, shower or kitchen resealed, or tired, mouldy silicone cut out and replaced. What they mention most is the same thing we focus on: preparing the joint properly, a neat and even seal line, turning up when agreed and leaving the place clean.</p>
+				<p>If we have done work for you, we would be grateful for a review. It helps other people in Bradford find a sealant specialist they can trust.</p>
+				<div class="reviews-actions">
+					<a class="button button--primary" href={site.googleReviewHref} target="_blank" rel="noopener noreferrer">Leave us a Google review <span aria-hidden="true">↗</span></a>
+					<a class="quiet-link" href={site.googleMaps} target="_blank" rel="noopener noreferrer">See all reviews on Google <span aria-hidden="true">→</span></a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<CTASection
+		id="reviews-quote"
+		eyebrow="Contact Yes Sealants"
+		headingFirst="Request a"
+		headingSecond="quote."
+		subtitle="Tell us which service you need and where the work is. We’re based in Bradford and cover West Yorkshire and surrounding areas."
+		primaryCta={{ text: 'Get a Quote', href: '/contact/' }}
+		secondaryCta={{ text: 'View project photos', href: '/our-work/' }}
+	/>
+</Layout>
+
+<style>
+	.reviews-intro { padding-block: clamp(40px, 5vw, 64px); }
+	.reviews-intro h1 span { color: var(--silver); }
+	.reviews-intro .page-intro__inner > p:not(.eyebrow) { margin-top: 14px; }
+	.reviews-section { padding-block: clamp(32px, 4vw, 56px); background: var(--light-gray); }
+	.reviews-copy { max-width: 760px; margin-top: clamp(32px, 4vw, 48px); }
+	.reviews-copy h2 { font-size: clamp(24px, 2.6vw, 34px); margin-bottom: 14px; }
+	.reviews-copy p { margin-bottom: 14px; line-height: 1.7; }
+	.reviews-actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 10px; }
+</style>

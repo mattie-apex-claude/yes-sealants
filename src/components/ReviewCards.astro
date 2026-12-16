@@ -1,0 +1,23 @@
+---
+import { reviews } from '../data/reviews';
+interface Props { limit?: number }
+const { limit } = Astro.props;
+const list = limit ? reviews.slice(0, limit) : reviews;
+---
+<ul class="review-cards">
+	{list.map((r) => (
+		<li class="review-card">
+			<p class="review-card__stars" aria-label="5 out of 5 stars">★★★★★</p>
+			<blockquote><p>{r.text}</p></blockquote>
+			<p class="review-card__who"><strong>{r.name}</strong> · {r.service} · Google review</p>
+		</li>
+	))}
+</ul>
+<style>
+	.review-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+	.review-card { background: var(--off-white); border: 1px solid var(--rule); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+	.review-card__stars { color: #f2b01e; letter-spacing: 2px; font-size: 18px; margin: 0; }
+	.review-card blockquote { margin: 0; flex: 1; }
+	.review-card blockquote p { margin: 0; color: var(--charcoal); line-height: 1.6; }
+	.review-card__who { margin: 0; font-size: 14px; color: var(--muted); }
+</style>
